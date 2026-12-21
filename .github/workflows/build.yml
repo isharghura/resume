@@ -32,6 +32,17 @@ jobs:
           name: resume
           path: resume.pdf
 
+      - name: Prepare Pages site
+        run: |
+          mkdir -p site
+          cp resume.pdf site/resume.pdf
+          printf '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=resume.pdf"><title>Ishar Ghura - Resume</title><a href="resume.pdf">Resume (PDF)</a>\n' > site/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
       - name: Commit PDF back to the repo
         run: |
           git config user.name "github-actions[bot]"
@@ -43,3 +54,17 @@ jobs:
             git commit -m "Build resume.pdf"
             git push
           fi
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
