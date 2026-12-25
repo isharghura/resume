@@ -1,4 +1,9 @@
 %-------------------------
+% This file builds two versions of the resume:
+%   resume.tex     startup version
+%   resume-ml.tex  ML version (sets \mlversion, then loads this file)
+% Text inside \ifml ... \else ... \fi differs between them. Everything else is shared.
+%-------------------------
 % Resume in Latex
 % Author : Jake Gutierrez
 % Based off of: https://github.com/sb2nov/resume
@@ -6,6 +11,9 @@
 %------------------------
 
 \documentclass[letterpaper,11pt]{article}
+
+\newif\ifml
+\ifdefined\mlversion \mltrue \fi
 
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
@@ -122,13 +130,14 @@
     \href{https://www.linkedin.com/in/ishar-ghura/}{\underline{linkedin.com/in/ishar-ghura}} $|$
     \href{https://github.com/isharghura}{\underline{github.com/isharghura}}
 \end{center}
+\vspace{-12pt}
 
 %-----------EDUCATION-----------
 \section{Education}
   \resumeSubHeadingListStart
     \resumeSubheading
       {Carleton University}{Ottawa, Canada}
-      {Bachelor of Computer Science (Honours), GPA 3.5/4.0}{April 2027}
+      {Bachelor of Computer Science (Honours), AI/ML stream, GPA 3.5/4.0}{April 2027}
   \resumeSubHeadingListEnd
 
 %-----------EXPERIENCE-----------
@@ -139,7 +148,7 @@
 {\textbf{Founder} $|$ \textnormal{\emph{TypeScript, Next.js, PostgreSQL, Claude, Gemini, ElevenLabs}}}{\href{https://chalkalong.com}{\underline{chalkalong.com}}}
 {Chalkalong}{Oct 2026 - Present}
 \resumeItemListStart
-\resumeItem{Built and launched, solo, an AI tutor that turns a photo of a math problem into a narrated whiteboard lesson students can interrupt by voice, going from first commit to \textbf{public beta in under a week}}
+\resumeItem{Built and launched, solo, an AI tutor that turns a photo of a math problem into a narrated whiteboard lesson students can interrupt by voice, from first commit to \textbf{public beta in under a week}, with lessons made by \textbf{68 people} since}
 \resumeItem{Synced streamed LLM drawing commands to text-to-speech audio \textbf{character by character} over WebSockets and SSE, so the board stops at the exact word when a student interrupts and the tutor resumes from the current board}
 \resumeItem{Cut lesson start time \textbf{from 37 to 9 seconds} by streaming the lesson plan and opening on its first step, with problems routed by difficulty across Gemini and Claude}
 \resumeItemListEnd
@@ -150,22 +159,25 @@
 \resumeItemListStart
 \resumeItem{Built fine-tuned model routing, Pydantic-to-JSON schema parsers, and support for new Gemini and GPT models in the company's \textbf{LLM inference engine}, which spans Vertex AI, Azure Foundry, AWS Bedrock, and OpenAI}
 \resumeItem{Built an \textbf{LLM-as-a-Judge} evaluation framework in LangSmith and benchmarked \textbf{16 models} on 252 math questions, finding one that matched Gemini 2.5 Pro's \textbf{92\% grading accuracy at nearly 5x lower latency}}
-\resumeItem{\textbf{Fine-tuned Gemini 2.5 and 3.1 Flash Lite} on Vertex AI: built a tool to find where the first graded worse than its base, relabelled and re-split 1,002 training examples, and reached \textbf{91\% accuracy} with the next}
+\resumeItem{\textbf{Fine-tuned Gemini 2.5 and 3.1 Flash Lite} on Vertex AI: built a tool to find the 32 questions the first got wrong and its base got right, fixed labels and splits, and the next \textbf{matched or beat its base on every metric}}
+\ifml
+\resumeItem{Replaced a keyword-match metric that scored right grades as wrong with a direct check against the reference grade}
+\fi
 \resumeItemListEnd
 
 \resumeSubheading
 {\textbf{Software Engineer Fellow} $|$ \textnormal{\emph{Apache Spark, Python, Docker, Kubernetes, GitHub Actions}}}{Remote}
 {G-Research x MLH}{May 2026 - Aug 2026}
 \resumeItemListStart
-\resumeItem{Built a \textbf{Python E2E test orchestration tool} for Armada, an open-source distributed job scheduler, replacing fragile shell scripts with a CLI that provisions clusters, validates Docker images, and streams logs in GitHub Actions}
-\resumeItem{Redesigned the Spark-on-Kubernetes build system with declarative Maven profiles and an Ant-based validator, enabling \textbf{single-command builds} across Scala 2.12/2.13 and Spark 3.3/3.5/4.1}
+\resumeItem{Built the Python CLI that runs \textbf{every end-to-end test in CI} for Spark on Armada, an open-source scheduler handling \textbf{millions of jobs a day}; it sets up clusters, checks Docker images, and streams logs (\href{https://github.com/armadaproject/armada-spark/pull/156}{\underline{\#156}})}
+\resumeItem{Added \textbf{single-command builds} across Scala 2.12/2.13 and Spark 3.3/3.5/4.1 with validated Maven profiles (\href{https://github.com/armadaproject/armada-spark/pull/135}{\underline{\#135}})}
 \resumeItemListEnd
 
 \resumeSubheading
 {\textbf{ML Engineer Intern} $|$ \textnormal{\emph{PyTorch, Hugging Face, Triton, vLLM, Kubernetes, MLflow}}}{Ottawa, Canada}
 {JSI Telecom}{Jan 2026 - Apr 2026}
 \resumeItemListStart
-\resumeItem{Architected an ML benchmarking platform evaluating \textbf{50+ AI models} (LLMs, Whisper, Florence-2) across \textbf{100+ language pairs} to guide model selection on accuracy, latency, cost, and refusals on sensitive tasks}
+\resumeItem{Architected an ML benchmarking platform evaluating \textbf{50+ AI models} (LLMs, Whisper, Florence-2) across \textbf{100+ language pairs} on A100 and H100 GPUs to choose models on accuracy, latency, cost, and refusals on sensitive tasks}
 \resumeItem{Engineered an asynchronous backend abstraction layer over vLLM, NVIDIA Triton, and Agno, deployed with Helm on Kubernetes with INT8/FP16 quantization, and added batch inference that raised \textbf{throughput 2-3x}}
 \resumeItem{Built automated dataset pipelines with Hugging Face Hub streaming and synthetic data generation via back-translation, scaling to 100K+ samples and \textbf{reducing manual curation by 80\%}}
 \resumeItemListEnd
@@ -174,8 +186,8 @@
 {\textbf{AI Infra Engineer Intern (Stars Award)} $|$ \textnormal{\emph{Kubernetes, AWS, Helm, Docker, C\#}}}{Ottawa, Canada}
 {JSI Telecom}{Sep 2025 - Dec 2025}
 \resumeItemListStart
-\resumeItem{Designed and operated \textbf{highly available PostgreSQL} on Kubernetes (AWS) with CloudNativePG for AI workloads, including replication, failover testing, rolling upgrades, and point-in-time recovery to object storage}
-\resumeItem{Set up monitoring with Prometheus and Grafana, and security with RBAC, secret rotation, and hardened images}
+\resumeItem{Designed and operated \textbf{highly available PostgreSQL} for the AI team's data lakehouse on Kubernetes (AWS), using CloudNativePG for replicas with tested failover, rolling upgrades, and backups that restore to any point in time}
+\resumeItem{Set up monitoring and alerting with Prometheus and Grafana, plus RBAC, secret rotation, and hardened images}
 \resumeItemListEnd
 
 \resumeSubheading
@@ -183,7 +195,7 @@
 {Meta x MLH}{Jun 2025 - Sep 2025}
 \resumeItemListStart
 \resumeItem{Selected as one of \textbf{44 from 4,000+} applicants for a fellowship focused on system reliability}
-\resumeItem{Automated deployment of a Flask and MySQL site with GitHub Actions, Docker Compose, and NGINX, \textbf{reducing manual deployment time by 90\%}, with tests on every pull request and a Grafana dashboard}
+\resumeItem{Automated a Flask site's deployment with GitHub Actions and Docker, \textbf{cutting manual deployment time by 90\%}}
 \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -192,13 +204,7 @@
 \section{Projects}
     \resumeSubHeadingListStart
 
-    \resumeProjectHeading
-          {\textbf{\href{https://eloholic.pages.dev}{\underline{Eloholic}}} $|$ \emph{TypeScript, React, Stockfish (WebAssembly), ONNX Runtime Web, MCP}}{Dec 2026}
-            \resumeItemListStart
-\resumeItem{Built a free, \textbf{open-source} chess game review that runs Stockfish and a human-move model in the browser}
-\resumeItem{Exposed the board to AI agents over MCP so a Claude Code coach can draw arrows, play out lines, and explain moves}
-            \resumeItemListEnd
-
+\ifml
     \resumeProjectHeading
           {\textbf{tnt: Test-Time Adaptation} $|$ \emph{Python, PyTorch, timm, Cloud TPU, ImageNet-C}}{Nov 2026}
             \resumeItemListStart
@@ -206,15 +212,36 @@
 \resumeItem{Ran 120 ViT-B/16 runs on a Cloud TPU, raising mean accuracy on corrupted images \textbf{from 60.1\% to 63.7\%}}
             \resumeItemListEnd
 
+\fi
+    \resumeProjectHeading
+          {\textbf{\href{https://eloholic.pages.dev}{\underline{Eloholic}}} $|$ \emph{TypeScript, React, Stockfish (WebAssembly), ONNX Runtime Web, MCP}}{Dec 2026}
+            \resumeItemListStart
+\resumeItem{Built a free, \textbf{open-source} chess game review that runs Stockfish and a human-move model in the browser}
+\resumeItem{Checked its move explanations against a deeper engine search, raising the share that hold up \textbf{from 90\% to 95\%}}
+\ifml\else
+\resumeItem{Exposed the board to AI agents over MCP so a Claude Code coach can draw arrows, play out lines, and explain moves}
+\fi
+            \resumeItemListEnd
+
+\ifml\else
+    \resumeProjectHeading
+          {\textbf{\href{https://hackverify.pages.dev}{\underline{HackVerify}}} $|$ \emph{TypeScript, Hono, Cloudflare Pages, D1, GitHub GraphQL API, GitHub Actions}}{Mar 2025 - Present}
+            \resumeItemListStart
+\resumeItem{Checked hundreds of hackathon projects by hand as an organizer, then built an \textbf{open-source} tool to flag reused work}
+\resumeItem{Processed \textbf{231 projects}, and now compares code by token fingerprints, so renaming variables doesn't hide a copy}
+            \resumeItemListEnd
+
+\fi
     \resumeSubHeadingListEnd
 
 %-----------TECHNICAL SKILLS-----------
-\section{Technical Skills}
+\section{Skills and Awards}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
      \textbf{Languages}{: Python, TypeScript, SQL, C++, C, C\#, Java, JavaScript, Bash} \\
      \textbf{ML}{: PyTorch, TensorFlow, Hugging Face, vLLM, NVIDIA Triton, MLflow, LangSmith, Pandas, NumPy} \\
-     \textbf{Web \& Infra}{: React, Next.js, Flask, PostgreSQL, Docker, Kubernetes, AWS, GCP, Azure, GitHub Actions, Linux}
+     \textbf{Web \& Infra}{: React, Next.js, Flask, PostgreSQL, Docker, Kubernetes, AWS, GCP, Azure, GitHub Actions, Linux} \\
+     \textbf{Awards}{: HackAI Toronto finalist, 2nd in QNX track at uOttaHack 7, Best Metric at Stupid Ideas Hackathon, Dean's List}
     }}
  \end{itemize}
 

@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "resume.tex"
+      - "resume-ml.tex"
       - ".github/workflows/build.yml"
   workflow_dispatch:
 
@@ -24,18 +25,22 @@ jobs:
       - name: Compile LaTeX
         uses: xu-cheng/latex-action@v4
         with:
-          root_file: resume.tex
+          root_file: |
+            resume.tex
+            resume-ml.tex
 
-      - name: Upload PDF as build artifact
+      - name: Upload PDFs as build artifact
         uses: actions/upload-artifact@v7
         with:
           name: resume
-          path: resume.pdf
+          path: |
+            resume.pdf
+            resume-ml.pdf
 
       - name: Prepare Pages site
         run: |
           mkdir -p site
-          cp resume.pdf site/resume.pdf
+          cp resume.pdf resume-ml.pdf site/
           printf '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=resume.pdf"><title>Ishar Ghura - Resume</title><a href="resume.pdf">Resume (PDF)</a>\n' > site/index.html
 
       - name: Upload Pages artifact
@@ -43,15 +48,15 @@ jobs:
         with:
           path: site
 
-      - name: Commit PDF back to the repo
+      - name: Commit PDFs back to the repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add resume.pdf
+          git add resume.pdf resume-ml.pdf
           if git diff --cached --quiet; then
-            echo "PDF unchanged, nothing to commit"
+            echo "PDFs unchanged, nothing to commit"
           else
-            git commit -m "Build resume.pdf"
+            git commit -m "Build resume PDFs"
             git push
           fi
 
