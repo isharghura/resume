@@ -141,16 +141,16 @@
 \resumeItemListStart
 \resumeItem{Built and launched, solo, an AI tutor that turns a photo of a math problem into a narrated whiteboard lesson students can interrupt by voice, going from first commit to \textbf{public beta in under a week}}
 \resumeItem{Synced streamed LLM drawing commands to text-to-speech audio \textbf{character by character} over WebSockets and SSE, so the board stops at the exact word when a student interrupts and the tutor resumes from the current board}
-\resumeItem{Routed problems by difficulty across Gemini and Claude, starting each lesson while the full plan is still generating}
+\resumeItem{Cut lesson start time \textbf{from 37 to 9 seconds} by streaming the lesson plan and opening on its first step, with problems routed by difficulty across Gemini and Claude}
 \resumeItemListEnd
 
 \resumeSubheading
 {\textbf{ML Engineer Intern} $|$ \textnormal{\emph{Python, GCP, Vertex AI, LangSmith, Azure AI Foundry}}}{Remote}
 {Frizzle (YC S25)}{May 2026 - Aug 2026}
 \resumeItemListStart
-\resumeItem{Engineered a \textbf{unified LLM inference engine} with asynchronous routing across Vertex AI, Azure Foundry, AWS Bedrock, and OpenAI, with dynamic Pydantic-to-JSON schema parsers for reliable structured outputs}
-\resumeItem{Built an \textbf{LLM-as-a-Judge} evaluation framework using Gemini 2.5 Pro to benchmark frontier models including Claude, GPT, and Llama for grading accuracy and latency, with experiment tracking in LangSmith}
-\resumeItem{Developed a data quality pipeline using Python validation and LLM verification to curate real student math datasets, and \textbf{fine-tuned Gemini 2.5 Flash Lite} on Vertex AI to improve grading accuracy}
+\resumeItem{Built fine-tuned model routing, Pydantic-to-JSON schema parsers, and support for new Gemini and GPT models in the company's \textbf{LLM inference engine}, which spans Vertex AI, Azure Foundry, AWS Bedrock, and OpenAI}
+\resumeItem{Built an \textbf{LLM-as-a-Judge} evaluation framework in LangSmith and benchmarked \textbf{16 models} on 252 math questions, finding one that matched Gemini 2.5 Pro's \textbf{92\% grading accuracy at nearly 5x lower latency}}
+\resumeItem{\textbf{Fine-tuned Gemini 2.5 and 3.1 Flash Lite} on Vertex AI: built a tool to find where the first graded worse than its base, relabelled and re-split 1,002 training examples, and reached \textbf{91\% accuracy} with the next}
 \resumeItemListEnd
 
 \resumeSubheading
@@ -165,7 +165,7 @@
 {\textbf{ML Engineer Intern} $|$ \textnormal{\emph{PyTorch, Hugging Face, Triton, vLLM, Kubernetes, MLflow}}}{Ottawa, Canada}
 {JSI Telecom}{Jan 2026 - Apr 2026}
 \resumeItemListStart
-\resumeItem{Architected an ML benchmarking platform evaluating \textbf{50+ AI models} (LLMs, Whisper, Florence-2) across \textbf{100+ language pairs} to guide model selection on accuracy, latency, cost, and content policy compliance}
+\resumeItem{Architected an ML benchmarking platform evaluating \textbf{50+ AI models} (LLMs, Whisper, Florence-2) across \textbf{100+ language pairs} to guide model selection on accuracy, latency, cost, and refusals on sensitive tasks}
 \resumeItem{Engineered an asynchronous backend abstraction layer over vLLM, NVIDIA Triton, and Agno, deployed with Helm on Kubernetes with INT8/FP16 quantization, and added batch inference that raised \textbf{throughput 2-3x}}
 \resumeItem{Built automated dataset pipelines with Hugging Face Hub streaming and synthetic data generation via back-translation, scaling to 100K+ samples and \textbf{reducing manual curation by 80\%}}
 \resumeItemListEnd
@@ -183,7 +183,7 @@
 {Meta x MLH}{Jun 2025 - Sep 2025}
 \resumeItemListStart
 \resumeItem{Selected as one of \textbf{44 from 4,000+} applicants for a fellowship focused on system reliability}
-\resumeItem{Automated CI/CD pipelines in Bash, \textbf{reducing manual deployment time by 90\%}, and set up Grafana monitoring}
+\resumeItem{Automated deployment of a Flask and MySQL site with GitHub Actions, Docker Compose, and NGINX, \textbf{reducing manual deployment time by 90\%}, with tests on every pull request and a Grafana dashboard}
 \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -212,8 +212,8 @@
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Languages}{: Python, TypeScript, SQL, Go, C++, C, C\#, Java, JavaScript, Bash} \\
-     \textbf{ML}{: PyTorch, TensorFlow, Hugging Face, vLLM, NVIDIA Triton, MLflow, LangSmith, PySpark, Pandas, NumPy} \\
+     \textbf{Languages}{: Python, TypeScript, SQL, C++, C, C\#, Java, JavaScript, Bash} \\
+     \textbf{ML}{: PyTorch, TensorFlow, Hugging Face, vLLM, NVIDIA Triton, MLflow, LangSmith, Pandas, NumPy} \\
      \textbf{Web \& Infra}{: React, Next.js, Flask, PostgreSQL, Docker, Kubernetes, AWS, GCP, Azure, GitHub Actions, Linux}
     }}
  \end{itemize}
